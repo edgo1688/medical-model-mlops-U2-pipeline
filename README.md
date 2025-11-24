@@ -1,5 +1,11 @@
 # 🩺 Servicio Médico en Docker – Predicción de Estado de Enfermedad
 
+> 📚 **Documentación del Pipeline MLOps**: Para una descripción detallada del pipeline end-to-end de MLOps (8 etapas) que sustenta este sistema, consulta:
+> - **[Pipeline MLOps.md](./Pipeline%20MLOps.md)** - Documento conceptual con explicaciones accesibles para audiencias técnicas y no técnicas
+> - **[Diagrama de Arquitectura](./architecture-diagram.md)** - Arquitectura técnica detallada con todas las capas y tecnologías
+
+---
+
 ## 🎯 Problema Identificado
 
 En el ámbito médico, existe la necesidad de contar con herramientas que permitan realizar **evaluaciones rápidas del estado de salud** de los pacientes basándose en parámetros clínicos fundamentales. Los médicos requieren sistemas que puedan:
@@ -50,12 +56,16 @@ El sistema permite que un médico ingrese **tres valores médicos específicos**
 El repositorio está organizado de manera simple y eficiente para facilitar el desarrollo, mantenimiento y despliegue:
 
 ```
-medical-model-mlops-U2/
+medical-model-mlops-U2-pipeline/
 │
-├── app.py                # 🐍 Aplicación principal Flask con lógica de negocio
-├── Dockerfile            # 🐳 Configuración para construcción de imagen Docker
-├── requirements.txt      # 📦 Dependencias de Python del proyecto
-└── README.md             # 📚 Documentación completa del proyecto
+├── app.py                      # 🐍 Aplicación principal Flask con lógica de negocio
+├── Dockerfile                  # 🐳 Configuración para construcción de imagen Docker
+├── requirements.txt            # 📦 Dependencias de Python del proyecto
+├── README.md                   # 📚 Documentación del servicio web
+├── Pipeline MLOps.md           # 📘 Pipeline MLOps end-to-end (8 etapas)
+├── architecture-diagram.md     # 🏗️ Diagrama de arquitectura técnica detallada
+├── CHANGELOG.md                # 📝 Registro de cambios del proyecto
+└── LICENSE                     # ⚖️ Licencia del proyecto (GPL v3.0)
 ```
 
 ### 📋 Descripción Detallada de Archivos:
@@ -87,12 +97,42 @@ medical-model-mlops-U2/
   - Versiones específicas para garantizar compatibilidad
 
 #### `README.md` (Documentación)
-- **Propósito**: Documentación completa del proyecto
+- **Propósito**: Documentación del servicio web Docker
 - **Contenido**:
-  - Guías de instalación y uso
+  - Guías de instalación y uso del servicio
   - Ejemplos de implementación
   - Explicación de la lógica de negocio
   - Instrucciones de despliegue
+
+#### `Pipeline MLOps.md` (Pipeline End-to-End)
+- **Propósito**: Documentación completa del pipeline MLOps de 8 etapas
+- **Contenido**:
+  - Diseño del sistema y requisitos
+  - Ingesta y gestión de datos
+  - Preprocesamiento y análisis exploratorio
+  - Entrenamiento y experimentación
+  - Validación y evaluación del modelo
+  - Despliegue en producción (dual: local/cloud)
+  - Monitoreo continuo y alertas
+  - Retroalimentación y reentrenamiento
+  - Glosario de términos MLOps en español
+  - Tablas resumen y conceptos clave
+
+#### `architecture-diagram.md` (Diagrama de Arquitectura)
+- **Propósito**: Representación técnica detallada de la arquitectura
+- **Contenido**:
+  - Diagrama visual de las 8 etapas del pipeline
+  - Capas tecnológicas (ingesta, procesamiento, entrenamiento, despliegue, monitoreo)
+  - Tecnologías específicas (AWS, Azure, GCP, Kubernetes, MLflow, Prometheus, etc.)
+  - Flujos de datos (entrenamiento, inferencia, monitoreo, retroalimentación)
+  - Opciones de despliegue (cloud y local)
+
+#### `CHANGELOG.md` (Registro de Cambios)
+- **Propósito**: Historial cronológico de modificaciones del proyecto
+- **Contenido**:
+  - Cambios organizados por fecha
+  - Modificaciones, agregados y correcciones
+  - Referencias cruzadas entre documentos
 
 ## 🏗️ Arquitectura del Sistema
 
@@ -301,10 +341,16 @@ Este proyecto representa una **implementación práctica y educativa** de cómo 
 ### 🔮 Potencial de Expansión:
 
 - **Integración con ML Real**: Reemplazar el algoritmo simulado con modelos entrenados (scikit-learn, TensorFlow)
+- **Pipeline MLOps Completo**: Implementar todas las etapas descritas en [`Pipeline MLOps.md`](./Pipeline%20MLOps.md)
+- **CI/CD**: Automatizar pruebas y despliegues con GitHub Actions
+- **Infrastructure as Code**: Gestionar infraestructura con Terraform
+- **Monitoreo**: Implementar Prometheus + Grafana para observabilidad
 - **Base de Datos**: Incorporar PostgreSQL o MongoDB para almacenar historiales médicos
 - **Autenticación**: Implementar JWT o OAuth para seguridad médica
-- **Microservicios**: Evolucionar hacia una arquitectura distribuida con Docker Compose
+- **Microservicios**: Evolucionar hacia una arquitectura distribuida con Docker Compose/Kubernetes
 - **Cloud Deployment**: Desplegar en AWS, Azure o Google Cloud Platform
+- **Data Drift Detection**: Monitorear cambios en la distribución de datos de entrada
+- **A/B Testing**: Comparar versiones de modelos en producción
 
 ### 📈 Impacto Esperado:
 

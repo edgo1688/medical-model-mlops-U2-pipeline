@@ -65,6 +65,8 @@ El pipeline integra **principios de MLOps** (Machine Learning Operations) para g
 └─────────────────────────────────────────────────────────┘
 ```
 
+> 📊 **Para ver el diagrama de arquitectura técnica detallado** con todas las capas, tecnologías específicas y flujos de datos, consulta: [**Diagrama de Arquitectura Completo**](./architecture-diagram.md)
+
 ---
 
 ## 🔹 1. Diseño del Sistema y Requisitos
